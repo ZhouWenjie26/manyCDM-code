@@ -1,0 +1,27 @@
+Package: manyCDM
+Title: Cognitive Diagnosis with Many Attributes
+Version: 0.3.0
+Authors@R: person("Anonymous", "Author", email = "anonymous@example.org", role = c("aut", "cre"))
+Description: Classification of respondents and estimation of item parameters
+    under the DINA and R-DINA models when the number of attributes is large.
+    Respondents are classified by attribute elimination where the structure of
+    the Q-matrix allows it and by structured local search elsewhere, so that
+    the attribute profiles are never all evaluated. Item parameters are
+    estimated by joint maximum likelihood with a weak prior. Missing responses
+    and attribute hierarchies are supported. Both models can also be fitted by
+    the stochastic EM algorithm of Ma, Wang and Xu (2026)
+    <doi:10.1007/s41237-026-00311-x>, adapted from the package 'HighDimenCDM'
+    to the DINA and R-DINA models and to missing responses.
+License: GPL-3
+Encoding: UTF-8
+Depends: R (>= 4.0)
+Imports: coda, Rcpp (>= 1.0.0), stats, utils
+LinkingTo: Rcpp
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+NeedsCompilation: yes
+Packaged: 2026-12-07 23:52:28 UTC; anonymous
+Author: Anonymous Author [aut, cre]
+Maintainer: Anonymous Author <anonymous@example.org>

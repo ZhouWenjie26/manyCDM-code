@@ -1,0 +1,2 @@
+"rule","threshold","n_original","n_after_item_filter","n_removed","n_kept"
+"Remove students with >50% missing items",0.5,1264,1264,490,774

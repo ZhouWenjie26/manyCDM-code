@@ -1,0 +1,8 @@
+"attribute","name","reason"
+"kc15","Domain","Domain: only 1 item (item 36), single-attr item, no merge target, insufficient for estimation"
+"kc31","DELETE","DELETE (SQL): only 1 item (item 60), single-attr item, no merge target"
+"kc35","SELECT DISTINCT","SELECT DISTINCT: only 1 item (item 70), single-attr item, no merge target"
+"kc54","Subclass","Subclass/Superclass: only 1 item (item 95) after absorbing kc55, single-attr item"
+"kc87","Specifying Privileges - Views","Specifying Privileges - Views: only 1 item (item 179), single-attr item, isolated"
+"kc88","Role-Based Access Control (RBAC)","Role-Based Access Control (RBAC): only 1 item (item 184), single-attr item, isolated"
+"kc90","Trojan Horse attacks","Trojan Horse attacks: only 1 item (item 190), single-attr item, isolated"
