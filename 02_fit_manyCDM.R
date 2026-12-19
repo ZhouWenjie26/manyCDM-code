@@ -1,5 +1,5 @@
 # 02_fit_manyCDM.R
-# Fits the DINA and the R-DINA model to the DBE-KT22 data with the R package manyCDM 0.3.0:
+# Fits the DINA and the R-DINA model to the DBE-KT22 data with the R package manyCDM 0.3.1:
 # joint maximum likelihood estimation with graph-based classification, package defaults.
 #
 # Reads Y.csv and Q.csv written by 01_prepare_data.R. Writes to the same folder, for each model:
@@ -56,7 +56,7 @@ for (m in c("DINA", "RDINA")) {
 
   a   <- fit$alpha                         # classifications; NA = no answered item requires the attribute
   p   <- fit$prob                          # mastery probabilities
-  rel <- cdm_reliability(fit)              # accuracy index of each attribute (rel$attribute$accuracy)
+  rel <- cdm_accuracy(fit)                 # accuracy index of each attribute (rel$attribute$accuracy)
   correct <- ifelse(a == 1L, p, 1 - p)     # probability that a classification is correct
   say("\n== %s: %.2f s, %d iterations, converged %s, log-likelihood %.1f",
       m, fit$seconds, fit$iterations, fit$converged, fit$loglik)

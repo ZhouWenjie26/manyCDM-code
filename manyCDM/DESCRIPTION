@@ -1,6 +1,6 @@
 Package: manyCDM
 Title: Cognitive Diagnosis with Many Attributes
-Version: 0.3.0
+Version: 0.3.1
 Authors@R: person("Wenjie", "Zhou", email = "zhouwenjie@berkeley.edu", role = c("aut", "cre"))
 Description: Classification of respondents and estimation of item parameters
     under the DINA and R-DINA models when the number of attributes is large.
@@ -22,6 +22,6 @@ Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.2
 NeedsCompilation: yes
-Packaged: 2026-12-07 23:52:28 UTC; zhou_
+Packaged: 2026-12-19 05:13:21 UTC; zhou_
 Author: Wenjie Zhou [aut, cre]
 Maintainer: Wenjie Zhou <zhouwenjie@berkeley.edu>

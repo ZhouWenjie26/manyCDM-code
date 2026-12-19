@@ -10,9 +10,9 @@ This code reproduces the empirical application in Section 5 of the article. It b
 | `rules/merge_rules.csv` | The 28 merges: source KC, target KC and the stated reason. |
 | `rules/delete_rules.csv` | The 7 deleted KCs and the stated reason. |
 | `rules/student_filter_rule.csv` | The student filter (more than 50% of the items missing). |
-| `02_fit_manyCDM.R` | Fits the DINA and the R-DINA model by joint maximum likelihood with graph-based classification (`fit_cdm()`, package defaults). Reports the attribute graph (`elimination_order()`) and the accuracy index (`cdm_reliability()`). Writes, for each model, the classifications (`alpha_*.csv`), the mastery probabilities (`prob_*.csv`), the item parameters (`items_*.csv`) and a table by attribute (`attributes_*.csv`), plus both fits (`fits_manyCDM.rds`). |
+| `02_fit_manyCDM.R` | Fits the DINA and the R-DINA model by joint maximum likelihood with graph-based classification (`fit_cdm()`, package defaults). Reports the attribute graph (`elimination_order()`) and the accuracy index (`cdm_accuracy()`). Writes, for each model, the classifications (`alpha_*.csv`), the mastery probabilities (`prob_*.csv`), the item parameters (`items_*.csv`) and a table by attribute (`attributes_*.csv`), plus both fits (`fits_manyCDM.rds`). |
 | `03_fit_stem.R` | Fits the DINA model by StEM with `fit_stem()` of manyCDM and its default settings, seed 1. Writes the classifications (`alpha_stem.csv`), the posterior means of the attributes (`prob_stem.csv`), the item parameters (`items_stem.csv`) and the fit (`fit_stem.rds`). |
-| `manyCDM_0.3.0.tar.gz` | Source package of manyCDM 0.3.0. `fit_cdm()` is the method of the article. `fit_stem()` is the StEM algorithm of W. Ma, Wang and Xu (2026), adapted from the package HighDimenCDM 0.1.0 to the DINA and R-DINA models and to missing responses. |
+| `manyCDM_0.3.1.tar.gz` | Source package of manyCDM 0.3.1. `fit_cdm()` is the method of the article. `fit_stem()` is the StEM algorithm of W. Ma, Wang and Xu (2026), adapted from the package HighDimenCDM 0.1.0 to the DINA and R-DINA models and to missing responses. |
 | `manyCDM/` | The same source package, unpacked for reading. |
 
 Each script also writes a log of its output (`*_log.txt`) to the output folder.
@@ -20,7 +20,7 @@ Each script also writes a log of its output (`*_log.txt`) to the output folder.
 ## Software
 
 - R 4.5.1 on Windows 11 (x64).
-- manyCDM 0.3.0 (included), which needs Rcpp and coda from CRAN. It has compiled code, so it is installed from source with a C++ toolchain: `install.packages("manyCDM_0.3.0.tar.gz", repos = NULL, type = "source")`. We used Rtools 4.5 (GCC 14.2.0).
+- manyCDM 0.3.1 (included), which needs Rcpp and coda from CRAN. It has compiled code, so it is installed from source with a C++ toolchain: `install.packages("manyCDM_0.3.1.tar.gz", repos = NULL, type = "source")`. We used Rtools 4.5 (GCC 14.2.0).
 
 ## Data
 
@@ -71,6 +71,7 @@ We ran the three scripts in order on 2026-12-07 and compared the output with the
 - **Data.** Y and Q are identical to the analysed data of the article (R `identical()`, with names and order).
 - **manyCDM.** Both fits are identical in every component to the stored fits, which were made with the same code under its development name (fastCDM 0.2.1), with manyCDM 0.3.0. This covers the classifications, mastery probabilities, item parameters, separated attributes, margins, log-likelihood, iterations, widths and table entries. The written csv files are byte-identical. Only the run time differs.
 - **StEM.** `fit_stem()` reproduces the stored fit of seed 1, which was made with the same StEM code outside the package. The written csv files are byte-identical.
+- **Version 0.3.1.** manyCDM 0.3.1 renames one function: `cdm_reliability()` is now `cdm_accuracy()`. We ran the three scripts again on 2026-12-18 with manyCDM 0.3.1. All written csv files are byte-identical to those of 2026-12-07.
 
 ## Licence
 

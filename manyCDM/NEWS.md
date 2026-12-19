@@ -1,3 +1,9 @@
+# manyCDM 0.3.1
+
+* `cdm_reliability()` is renamed `cdm_accuracy()`, and the class of its result is
+  `cdm_accuracy`. The function returns the accuracy and the consistency of the
+  classifications as before. No computation changes.
+
 # manyCDM 0.3.0
 
 * New function `fit_stem()` fits the DINA and the R-DINA model by the

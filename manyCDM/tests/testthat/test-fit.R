@@ -85,7 +85,7 @@ test_that("wrong input is reported in plain words", {
 test_that("the indices and the print methods work", {
   cs <- make_case(N = 300, miss = 0.2)
   fit <- fit_cdm(cs$Y, cs$Q)
-  rel <- cdm_reliability(fit)
+  rel <- cdm_accuracy(fit)
   expect_true(all(rel$attribute$accuracy > 0.5 & rel$attribute$accuracy <= 1))
   expect_true(rel$pattern_accuracy > 0 && rel$pattern_accuracy <= 1)
   correct <- ifelse(fit$alpha == 1, fit$prob, 1 - fit$prob)
@@ -95,7 +95,7 @@ test_that("the indices and the print methods work", {
   expect_identical(seed_before, if (exists(".Random.seed")) .Random.seed else NULL)
   expect_true(is.finite(ifit$srmsr) && is.finite(ifit$srmsr_null))
   expect_lt(abs(ifit$srmsr_excess), 0.03)
-  expect_error(cdm_reliability(fit_cdm(cs$Y, cs$Q, method = "search")), "no attribute was classified")
+  expect_error(cdm_accuracy(fit_cdm(cs$Y, cs$Q, method = "search")), "no attribute was classified")
   for (obj in list(fit, summary(fit), rel, ifit, elimination_order(cs$Q), fit_cdm(cs$Y, cs$Q, model = "RDINA"))) {
     out <- capture.output(print(obj))
     expect_true(all(nchar(out) <= 72))

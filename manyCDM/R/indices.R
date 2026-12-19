@@ -22,7 +22,7 @@
 #' graph were classified by elimination.
 #'
 #' @param fit A fit from [fit_cdm()].
-#' @return An object of class `cdm_reliability`, a list with
+#' @return An object of class `cdm_accuracy`, a list with
 #'   \item{attribute}{data frame with the columns `attribute`, `n`,
 #'     `accuracy` and `consistency`}
 #'   \item{pattern_accuracy}{pattern-level accuracy}
@@ -38,9 +38,9 @@
 #' alpha <- matrix(rbinom(200 * 4, 1, 0.5), 200, 4)
 #' eta <- (alpha %*% t(Q)) == matrix(rowSums(Q), 200, nrow(Q), byrow = TRUE)
 #' Y <- matrix(rbinom(length(eta), 1, ifelse(eta, 0.9, 0.1)), 200)
-#' cdm_reliability(fit_cdm(Y, Q))
+#' cdm_accuracy(fit_cdm(Y, Q))
 #' @export
-cdm_reliability <- function(fit) {
+cdm_accuracy <- function(fit) {
   if (!inherits(fit, "fit_cdm")) stop("fit must come from fit_cdm()", call. = FALSE)
   p <- fit$prob; a <- fit$alpha
   if (all(is.na(p)))
@@ -53,11 +53,11 @@ cdm_reliability <- function(fit) {
   attribute$accuracy[attribute$n == 0L] <- NA_real_; attribute$consistency[attribute$n == 0L] <- NA_real_
   structure(list(attribute = attribute, pattern_accuracy = mean(fit$profile_prob, na.rm = TRUE),
                  n_pattern = sum(!is.na(fit$profile_prob)), N = fit$N),
-            class = "cdm_reliability")
+            class = "cdm_accuracy")
 }
 
 #' @export
-print.cdm_reliability <- function(x, n = 20L, ...) {
+print.cdm_accuracy <- function(x, n = 20L, ...) {
   cat("Accuracy and consistency of the classifications\n")
   print_lines(c("Respondents (pattern)" = format(x$n_pattern),
                 "Pattern accuracy" = num(x$pattern_accuracy),
